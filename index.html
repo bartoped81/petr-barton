@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petr Bartoň — AI Trenér & Průvodce | Firemní AI školení</title>
+    <meta name="description" content="Praktická AI školení pro firmy. 15 let zkušeností z T-Mobile, MBA v AI. Nejsem učitel, jsem průvodce světem AI.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;400;500;600;700;0,9..40,800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ink: #0f1419;
+            --ink-soft: #3d4852;
+            --ink-muted: #6b7785;
+            --surface: #f8f7f4;
+            --surface-warm: #f2f0eb;
+            --white: #ffffff;
+            --accent: #1a5c3a;
+            --accent-light: #e8f5ee;
+            --accent-hover: #14472d;
+            --gold: #b8860b;
+            --gold-light: #faf5e8;
+            --border: #e4e2dd;
+            --border-dark: #2a2f35;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--surface);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- NAVIGATION ---- */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(15, 20, 25, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s ease;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #2a8f5a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: white;
+        }
+        .nav-logo-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: white; }
+        .nav-cta {
+            background: var(--accent) !important;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            transition: background 0.2s !important;
+        }
+        .nav-cta:hover { background: var(--accent-hover) !important; }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            padding: 140px 24px 80px;
+            background: var(--ink);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(ellipse at 80% 40%, rgba(26,92,58,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(26,92,58,0.15);
+            border: 1px solid rgba(26,92,58,0.3);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: #5cb88a;
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #5cb88a;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: #5cb88a;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 15px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.14);
+        }
+
+        /* Hero right - profile card */
+        .hero-profile {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        .hero-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .hero-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-profile-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        .hero-profile-role {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+        .hero-profile-quote {
+            font-style: italic;
+            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+            line-height: 1.7;
+            padding-left: 16px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 28px;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .hero-stat {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+        }
+        .hero-stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: #5cb88a;
+            display: block;
+        }
+        .hero-stat-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ---- TOOLS STRIP ---- */
+        .tools-strip {
+            background: var(--ink);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 24px;
+            overflow: hidden;
+        }
+        .tools-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .tools-label {
+            color: rgba(255,255,255,0.35);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .tools-scroll {
+            display: flex;
+            gap: 24px;
+            animation: scrollTools 20s linear infinite;
+            white-space: nowrap;
+        }
+        .tool-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 100px;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        @keyframes scrollTools {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ---- SECTIONS COMMON ---- */
+        .section {
+            padding: 100px 24px;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .section-label-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(28px, 3.5vw, 42px);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--ink-muted);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ---- UNIQUE COMBO (Why Me) ---- */
+        .combo-section { background: var(--white); }
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .combo-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .combo-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+        .combo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .combo-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .combo-card p {
+            color: var(--ink-soft);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ---- KURZY (Training Offer) ---- */
+        .kurzy-section {
+            background: var(--surface);
+        }
+        .kurzy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .kurz-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .kurz-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+        .kurz-header {
+            padding: 32px 28px 20px;
+        }
+        .kurz-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .kurz-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .kurz-card p {
+            color: var(--ink-soft);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .kurz-meta {
+            padding: 20px 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+        .kurz-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ---- PROGRAM / AKCELERATOR ---- */
+        .program-section {
+            background: var(--ink);
+            color: white;
+        }
+        .program-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+        .program-header .section-subtitle {
+            color: rgba(255,255,255,0.5);
+        }
+        .program-header .section-label {
+            color: #5cb88a;
+        }
+        .program-header .section-label-dot {
+            background: #5cb88a;
+        }
+        .program-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .day-column h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .day-badge {
+            background: var(--accent);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+        .day-badge.day2 { background: #1a6b8a; }
+        .block-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .block-card:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.12);
+        }
+        .block-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .block-card-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .block-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(92, 184, 138, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .block-icon i { color: #5cb88a; }
+        .block-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .block-card .block-sub {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 2px;
+        }
+        .block-chevron {
+            transition: transform 0.3s;
+            color: rgba(255,255,255,0.3);
+        }
+        .block-chevron.open {
+            transform: rotate(180deg);
+        }
+        .block-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+        .block-content.open {
+            max-height: 800px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+        .block-content p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .block-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        .block-content li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .block-content li i {
+            color: #5cb88a;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .block-output {
+            background: rgba(92, 184, 138, 0.08);
+            border: 1px solid rgba(92, 184, 138, 0.15);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-top: 16px;
+        }
+        .block-output-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5cb88a;
+            margin-bottom: 4px;
+        }
+        .block-output p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 0;
+        }
+
+        /* Networking special */
+        .networking-card {
+            background: linear-gradient(135deg, rgba(184,134,11,0.12), rgba(184,134,11,0.04));
+            border: 1px solid rgba(184,134,11,0.2);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 8px;
+        }
+        .networking-card h4 {
+            color: var(--gold);
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .networking-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.6;
+        }
+
+        /* ---- OUTPUTS ---- */
+        .outputs-section { background: var(--white); }
+        .outputs-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+        .output-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .output-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .output-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .output-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .output-card p {
+            font-size: 13px;
+            color: var(--ink-muted);
+            line-height: 1.6;
+        }
+        .output-vip {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+        }
+        .output-card.vip {
+            position: relative;
+            background: var(--gold-light);
+            border-color: rgba(184,134,11,0.2);
+        }
+
+        /* ---- TRACK RECORD ---- */
+        .track-section { background: var(--surface); }
+        .track-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+            align-items: start;
+        }
+        .track-list {
+            list-style: none;
+            padding: 0;
+        }
+        .track-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+        .track-list li:last-child { border-bottom: none; }
+        .track-check {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .track-check i { color: var(--accent); }
+
+        /* Education & Certs */
+        .certs-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .certs-box h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        .cert-item:last-child { border-bottom: none; }
+        .cert-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ---- PRICING ---- */
+        .pricing-section {
+            background: var(--ink);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(26,92,58,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 48px;
+            max-width: 700px;
+            margin: 48px auto 0;
+            text-align: center;
+            position: relative;
+        }
+        .pricing-amount {
+            font-family: 'DM Serif Display', serif;
+            font-size: 64px;
+            letter-spacing: -2px;
+            margin-bottom: 4px;
+        }
+        .pricing-per {
+            color: rgba(255,255,255,0.45);
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+        .pricing-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 36px;
+            text-align: left;
+        }
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+        }
+        .pricing-feature i { color: #5cb88a; flex-shrink: 0; }
+
+        /* ---- CTA FINAL ---- */
+        .cta-section {
+            background: var(--white);
+        }
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .cta-box .section-title {
+            font-size: clamp(28px, 3.5vw, 38px);
+        }
+        .cta-channels {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+        .cta-channel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .cta-channel:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* ---- FOOTER ---- */
+        .footer {
+            background: var(--ink);
+            color: rgba(255,255,255,0.4);
+            padding: 40px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .program-grid { grid-template-columns: 1fr; }
+            .combo-grid { grid-template-columns: 1fr 1fr; }
+            .kurzy-grid { grid-template-columns: 1fr 1fr; }
+            .outputs-grid { grid-template-columns: repeat(3, 1fr); }
+            .track-grid { grid-template-columns: 1fr; }
+            .pricing-features { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(15,20,25,0.98);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+            }
+            .hero { padding: 120px 20px 60px; }
+            .section { padding: 60px 20px; }
+            .combo-grid { grid-template-columns: 1fr; }
+            .kurzy-grid { grid-template-columns: 1fr; }
+            .outputs-grid { grid-template-columns: 1fr 1fr; }
+            .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .pricing-card { padding: 32px 24px; }
+            .pricing-amount { font-size: 48px; }
+            .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+            .program-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        }
+        @media (max-width: 480px) {
+            .outputs-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ---- V1-STYLE BLOCK CARDS ---- */
+        .v1-block {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+        .v1-block:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .v1-block-top {
+            padding: 28px 28px 20px;
+        }
+        .v1-block-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .v1-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid;
+        }
+        .v1-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.3;
+            margin: 0;
+        }
+        .v1-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+            margin-top: 3px;
+        }
+        .v1-quote {
+            font-style: italic;
+            font-size: 14px;
+            color: #475569;
+            padding-left: 16px;
+            border-left: 4px solid #c7d2fe;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+        .v1-why {
+            margin-bottom: 18px;
+        }
+        .v1-why-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .v1-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #818cf8;
+        }
+        .v1-why p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.65;
+            margin: 0;
+        }
+        .v1-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+        .v1-toggle:hover { background: #f1f5f9; }
+        .v1-chev { transition: transform 0.3s; color: #94a3b8; }
+        .v1-chev.open { transform: rotate(180deg); }
+        .v1-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .v1-detail.open {
+            max-height: 600px;
+        }
+        .v1-detail-inner {
+            padding: 0 28px 28px;
+            border-top: 1px solid #f1f5f9;
+            margin-top: 16px;
+            padding-top: 20px;
+        }
+        .v1-detail-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+        .v1-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .v1-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .v1-list li i {
+            color: #22c55e;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .v1-output {
+            background: #ecfdf5;
+            border: 1px solid #d1fae5;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 16px;
+        }
+        .v1-output-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #059669;
+            margin-bottom: 4px;
+        }
+        .v1-output p {
+            font-size: 14px;
+            color: #065f46;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ======== NAVIGATION ======== -->
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">PB</div>
+            <span class="nav-logo-text">Petr Bartoň</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#proc-ja">Proč já</a></li>
+            <li><a href="#skoleni">Školení</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#reference">Track Record</a></li>
+            <li><a href="#kontakt" class="nav-cta">Poptat školení</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Firemní AI školení na míru
+            </div>
+            <h1>Nejsem učitel.<br>Jsem <em>průvodce</em><br>světem AI.</h1>
+            <p class="hero-subtitle">
+                Lidem otvírám oči ke zdravé zvídavosti a zároveň je držím na zemi s realitou firemních procesů a bezpečnosti. Nedávám certifikáty na zeď — připravuji nástroje do ruky.
+            </p>
+            <div class="hero-ctas">
+                <a href="#kontakt" class="btn-primary">
+                    Poptat školení
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#program" class="btn-secondary">
+                    Prohlédnout program
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-profile">
+            <div class="hero-profile-header">
+                <div class="hero-avatar"><img src="petrb.png" alt="Petr Bartoň"></div>
+                <div>
+                    <div class="hero-profile-name">Petr Bartoň</div>
+                    <div class="hero-profile-role">AI Trenér & Facilitátor</div>
+                </div>
+            </div>
+            <p class="hero-profile-quote">
+                „Školení s dopadem — lidé odcházejí nadšení a s chutí nové dovednosti hned zkoušet a zavádět do praxe."
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num">15</span>
+                    <span class="hero-stat-label">let v T-Mobile</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">100+</span>
+                    <span class="hero-stat-label">koučovaných lidí</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">MBA</span>
+                    <span class="hero-stat-label">AI 2025/2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== TOOLS STRIP ======== -->
+<div class="tools-strip">
+    <div class="tools-inner">
+        <span class="tools-label">Školím v nástrojích:</span>
+        <div style="overflow:hidden; flex:1;">
+            <div class="tools-scroll">
+                <span class="tool-tag">ChatGPT</span>
+                <span class="tool-tag">Claude</span>
+                <span class="tool-tag">Microsoft Copilot</span>
+                <span class="tool-tag">Gemini</span>
+                <span class="tool-tag">Perplexity</span>
+                <span class="tool-tag">Make.com</span>
+                <span class="tool-tag">ChatGPT</span>
+                <span class="tool-tag">Claude</span>
+                <span class="tool-tag">Microsoft Copilot</span>
+                <span class="tool-tag">Gemini</span>
+                <span class="tool-tag">Perplexity</span>
+                <span class="tool-tag">Make.com</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======== PROČ JÁ (Unique Combination) ======== -->
+<section id="proc-ja" class="section combo-section">
+    <div class="section-inner">
+        <div class="section-label"><span class="section-label-dot"></span> Proč právě já</div>
+        <h2 class="section-title">Unikátní kombinace,<br>kterou jinde nenajdete</h2>
+        <p class="section-subtitle">
+            Neškolím jen „jak klikat". Díky 15 letům v korporátu rozumím procesům, politice firem a tomu, jak AI reálně zavést.
+        </p>
+
+        <div class="combo-grid">
+            <div class="combo-card">
+                <div class="combo-icon" style="background: var(--accent-light);">
+                    <i data-lucide="workflow" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3>AI + Projektové řízení</h3>
+                <p>Porozumění procesům vede k systematickému zavádění AI. Neříkám vám „použijte AI", ale ukážu kde, jak a v jakém pořadí — aby to ve firmě skutečně fungovalo.</p>
+            </div>
+            <div class="combo-card">
+                <div class="combo-icon" style="background: #e8f0ff;">
+                    <i data-lucide="heart-handshake" class="w-5 h-5" style="color: #3366cc;"></i>
+                </div>
+                <h3>AI + Transformace</h3>
+                <p>Naslouchám lidem a jejich obavám. Díky zkušenostem s řízením změn vím, jak efektivně nastavit adopci nového prostředí a překonat odpor k technologiím.</p>
+            </div>
+            <div class="combo-card">
+                <div class="combo-icon" style="background: #fff3e0;">
+                    <i data-lucide="graduation-cap" class="w-5 h-5" style="color: #e68a00;"></i>
+                </div>
+                <h3>AI + Soft Skills trenér</h3>
+                <p>Využívám funkční vzory školení pro maximalizaci dopadu. Nejde o klikání, ale o pochopení. Lidé odchází nadšení a s chutí nové dovednosti hned zavádět.</p>
+            </div>
+        </div>
+
+        <!-- Additional differentiators -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;">
+            <div class="combo-card" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+                <div class="combo-icon" style="background:#f5e6f0; width:40px; height:40px; margin-bottom:0;">
+                    <i data-lucide="university" class="w-4 h-4" style="color:#8b3a7a;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size:16px; margin-bottom:4px;">Zakládání předmětů na ČVUT</h3>
+                    <p style="margin:0;">Tvorba kurikula dle potřeb studentů — umím učit.</p>
+                </div>
+            </div>
+            <div class="combo-card" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+                <div class="combo-icon" style="background:#e6f3f8; width:40px; height:40px; margin-bottom:0;">
+                    <i data-lucide="building-2" class="w-4 h-4" style="color:#1a6b8a;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size:16px; margin-bottom:4px;">15 let v T-Mobile</h3>
+                    <p style="margin:0;">Mluvím jazykem manažerů. Rozumím procesům a politice velkých firem.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== ŠKOLENÍ (What I Offer) ======== -->
+<section id="skoleni" class="section kurzy-section">
+    <div class="section-inner">
+        <div class="section-label"><span class="section-label-dot"></span> Nabídka školení</div>
+        <h2 class="section-title">Kurzy, které vedu</h2>
+        <p class="section-subtitle">
+            Každé školení je praktické, přizpůsobené vaší firmě a zaměřené na okamžité výsledky.
+        </p>
+
+        <div class="kurzy-grid">
+            <!-- Kurz 1: AI Firemní Akcelerátor -->
+            <div class="kurz-card">
+                <div class="kurz-header">
+                    <span class="kurz-tag" style="background: var(--accent-light); color: var(--accent);">Vlajková loď</span>
+                    <h3>AI Firemní Akcelerátor</h3>
+                    <p>Intenzivní 2denní program pro majitele a manažery. Průchod celou firmou — od strategie přes marketing, obchod, realizaci až po finance a automatizaci. Odcházíte s hotovým systémem.</p>
+                </div>
+                <div class="kurz-meta">
+                    <span><i data-lucide="clock" class="w-4 h-4"></i> 2 dny</span>
+                    <span><i data-lucide="users" class="w-4 h-4"></i> Prezenčně</span>
+                    <span><i data-lucide="map-pin" class="w-4 h-4"></i> Praha</span>
+                </div>
+            </div>
+
+            <!-- Kurz 2: AI pro začátečníky -->
+            <div class="kurz-card">
+                <div class="kurz-header">
+                    <span class="kurz-tag" style="background: #e8f0ff; color: #3366cc;">Základ</span>
+                    <h3>AI pro začátečníky</h3>
+                    <p>Bezpečný a praktický vstup do světa AI. Od základů promptingu po firemní bezpečnost dat. Ideální pro týmy, které s AI teprve začínají a chtějí pevné základy.</p>
+                </div>
+                <div class="kurz-meta">
+                    <span><i data-lucide="clock" class="w-4 h-4"></i> Půl dne – celý den</span>
+                    <span><i data-lucide="users" class="w-4 h-4"></i> Prezenčně / Online</span>
+                </div>
+            </div>
+
+            <!-- Kurz 3: AI ve stavebním řízení -->
+            <div class="kurz-card">
+                <div class="kurz-header">
+                    <span class="kurz-tag" style="background: #fff3e0; color: #e68a00;">Specializace</span>
+                    <h3>AI ve stavebním řízení</h3>
+                    <p>Oborově zaměřené B2B školení pro stavební firmy. Analýza dokumentace, automatizace procesů, kontrola smluv a zefektivnění realizace pomocí AI nástrojů.</p>
+                </div>
+                <div class="kurz-meta">
+                    <span><i data-lucide="clock" class="w-4 h-4"></i> Na míru</span>
+                    <span><i data-lucide="hard-hat" class="w-4 h-4"></i> B2B</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extra: AI nástroje a workflow -->
+        <div style="margin-top:24px; background:var(--white); border:1px solid var(--border); border-radius:16px; padding:28px 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+            <div style="display:flex; align-items:center; gap:16px;">
+                <div style="width:48px; height:48px; border-radius:12px; background:#f5e6f0; display:flex; align-items:center; justify-content:center;">
+                    <i data-lucide="settings-2" class="w-5 h-5" style="color:#8b3a7a;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size:18px; font-weight:700;">AI nástroje a tvorba workflow</h3>
+                    <p style="color:var(--ink-muted); font-size:14px; margin-top:2px;">Pokročilý kurz s automatizací — Make.com a další nástroje k propojení s AI.</p>
+                </div>
+            </div>
+            <a href="#kontakt" class="btn-primary" style="font-size:14px; padding:12px 22px;">Poptat</a>
+        </div>
+    </div>
+</section>
+
+<!-- ======== PROGRAM AKCELERÁTORU (Detailed) ======== -->
+<section id="program" class="section program-section">
+    <div class="section-inner">
+        <div class="program-header">
+            <div>
+                <div class="section-label"><span class="section-label-dot"></span> Detailní program</div>
+                <h2 class="section-title" style="color:white;">AI Firemní Akcelerátor</h2>
+                <p style="font-family:'DM Serif Display',serif; font-size:22px; color:#5cb88a; margin-bottom:12px; line-height:1.4;">
+                    Jak s AI předběhnout trh o parník
+                </p>
+                <p class="section-subtitle">
+                    Přestaňte o AI jen číst. Začněte ji používat a získejte zpět 2 hodiny denně. Toto není přednáška, ale dílna, kde si nastavíte systémy, které budou pracovat za vás.
+                </p>
+            </div>
+        </div>
+
+        <div class="program-grid">
+            <!-- DEN 1 -->
+            <div class="day-column">
+                <h3><span class="day-badge">Den 1</span> Strategie & Růst tržeb</h3>
+
+                <!-- Blok 1 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#eef2ff; border-color:#dde4ff;"><i data-lucide="shield" class="w-6 h-6" style="color:#4f46e5;"></i></div>
+                            <div>
+                                <h4 class="v1-title">Blok 1: Profesionální AI Řidičák</h4>
+                                <span class="v1-subtitle" style="color:#4f46e5;">Bezpečnost & Efektivita</span>
+                            </div>
+                        </div>
+                        <div class="v1-quote">"95 % lidí používá AI jako hračku. My z ní uděláme pracovní nástroj."</div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Přestaňte být "věčný začátečník". Zatímco konkurence tápe, vy získáte jistotu profesionála. Zbavíte se strachu z chyb a naučíte se AI ovládat tak, že vám bude zobat z ruky – bezpečně, rychle a přesně.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)">
+                            <span>Zobrazit obsah</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i>
+                        </button>
+                    </div>
+                    <div class="v1-detail">
+                        <div class="v1-detail-inner">
+                            <div class="v1-detail-label">Obsah bloku:</div>
+                            <ul class="v1-list">
+                                <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>7 principů profesionálního promptingu: Konkrétní techniky (např. Chain of Thought, Role-playing), které změní průměrné odpovědi na expertní výstupy.</span></li>
+                                <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Firemní bezpečnost dat: Praktický návod, jak nastavit AI nástroje tak, aby vaše know-how a citlivá data neunikla ke konkurenci.</span></li>
+                                <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Odstraňování chyb: Analýza nejčastějších důvodů, proč AI halucinuje nebo dává špatné výsledky, a jak tyto situace eliminovat.</span></li>
+                            </ul>
+                            <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Jistota, že nástroj ovládáte správně, bezpečně a efektivně.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blok 2 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#eef2ff; border-color:#dde4ff;"><i data-lucide="brain" class="w-6 h-6" style="color:#4f46e5;"></i></div>
+                            <div><h4 class="v1-title">Blok 2: Strategie & Konzultant v kapse</h4></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Přestaňte pracovat VE firmě a začněte pracovat NA firmě. Získejte strategický vhled. Odhalte slepá místa svého byznysu dřív, než vás zbrzdí, a najděte nové cesty k zisku.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Strategický audit firmy pomocí AI – diagnóza za 30 minut místo týdnů.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Analýza trhu a konkurence z veřejně dostupných dat.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Optimalizace procesů – AI najde zbytečné kroky, které můžete zrušit.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Prvotní strategická analýza vaší firmy vytvořená za 30 minut místo týdnů.</p></div>
+                    </div></div>
+                </div>
+
+                <!-- Blok 3 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#eef2ff; border-color:#dde4ff;"><i data-lucide="target" class="w-6 h-6" style="color:#4f46e5;"></i></div>
+                            <div><h4 class="v1-title">Blok 3: Marketing</h4><span class="v1-subtitle" style="color:#4f46e5;">Povědomí & Chytrý zadavatel</span></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Buďte vidět všude, aniž byste u toho trávili věčnost. Naučíte se tvořit obsah, který prodává, a dávat tak precizní zadání, že za své peníze dostanete dvojnásobný výkon.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Hloubková profilace zákazníka: Tvorba detailních person a empatických map pomocí AI.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Obsahová strategie a exekuce: Publikační plány, prodejní texty a vizuály pro sítě.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Kontrola kvality dodavatelů: AI jako nezávislý auditor výstupů agentur.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Marketingový startovací balíček: persona klienta, měsíční obsahový plán a brief.</p></div>
+                    </div></div>
+                </div>
+
+                <!-- Blok 4 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#eef2ff; border-color:#dde4ff;"><i data-lucide="handshake" class="w-6 h-6" style="color:#4f46e5;"></i></div>
+                            <div><h4 class="v1-title">Blok 4: Obchod</h4><span class="v1-subtitle" style="color:#4f46e5;">Pochopení potřeb & Argumentace</span></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Přestaňte střílet naslepo a začněte trefovat do černého. Představte si, že jdete na schůzku a víte o klientovi víc než on sám. Zvyšte úspěšnost díky přípravě, která trvá minuty.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Příprava na jednání: Rychlá analýza digitální stopy klienta a identifikace jeho klíčových potřeb.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Simulátor vyjednávání: Trénink zvládání námitek s AI v roli skeptického nákupčího.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Personalizace v měřítku: Vysoce personalizované e-maily a nabídky pro desítky klientů současně.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Příprava k nejbližšímu jednání: profil klienta, protiargumenty a personalizované e-maily.</p></div>
+                    </div></div>
+                </div>
+            </div>
+
+            <!-- DEN 2 -->
+            <div class="day-column">
+                <h3><span class="day-badge day2">Den 2</span> Systém, Data & Automatizace</h3>
+
+                <!-- Blok 5 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#ecfdf5; border-color:#d1fae5;"><i data-lucide="zap" class="w-6 h-6" style="color:#059669;"></i></div>
+                            <div><h4 class="v1-title">Blok 5: Realizace zakázky & Efektivita</h4><span class="v1-subtitle" style="color:#059669;">Delivery</span></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Dodejte slíbené dřív, než klient dopije kávu. Zbavte se chaosu v projektech a byrokracie, která brzdí váš tým. Získáte systém, díky kterému budou zakázky protékat firmou hladce, bez chyb a bez stresu.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Nadiktujte postup práce a AI okamžitě vytvoří přehledný checklist pro vaše lidi.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Projektová administrativa: Automatizace zápisů z porad, zadávání úkolů a hlídání termínů.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Právní a technická analýza: Okamžitá kontrola smluv a technické dokumentace pro rychlejší rozhodování.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Transformátor porad – prompt, který z přepisu porady vytvoří profesionální zápis, úkoly (kdo-co-do kdy) a termíny do kalendáře.</p></div>
+                    </div></div>
+                </div>
+
+                <!-- Blok 6 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#ecfdf5; border-color:#d1fae5;"><i data-lucide="users" class="w-6 h-6" style="color:#059669;"></i></div>
+                            <div><h4 class="v1-title">Blok 6: AI Leadership</h4><span class="v1-subtitle" style="color:#059669;">Řízení lidí</span></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Staňte se šéfem, kterého lidé následují, ne jen poslouchají. Uvolněte si ruce od administrativy a věnujte se tomu nejdůležitějšímu – svým lidem. Řešte konflikty dřív, než vzniknou.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Moderní nábor: Atraktivní inzeráty a strukturovaný onboarding nových zaměstnanců.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Zpětná vazba a hodnocení: Konstruktivní a motivující hodnocení zaměstnanců s podporou AI.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>AI Mentoring: AI jako stínový kouč pro přípravu na náročné personální rozhovory a řešení konfliktů.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>HR Asistent: inzerát, struktura hodnotícího pohovoru a scénář pro vyřešení konfliktu ve vašem týmu.</p></div>
+                    </div></div>
+                </div>
+
+                <!-- Blok 7 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#ecfdf5; border-color:#d1fae5;"><i data-lucide="bar-chart-3" class="w-6 h-6" style="color:#059669;"></i></div>
+                            <div><h4 class="v1-title">Blok 7: Datová analýza & Finance</h4></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Vyměňte dojmy za tvrdá data a křišťálovou kouli za přesné predikce. Nechte AI, ať vám ukáže, kde vám utíkají peníze a kde leží skrytý zisk.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Interaktivní datová analýza: Naučíte se "mluvit" s daty – najdete trendy bez složitých vzorců.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Finanční modelování: Scénáře "co kdyby" (např. "co když zvedneme ceny o 10 %?") s rychlou predikcí.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Automatizace reportingu: Surová data → přehledný manažerský report na jedno kliknutí.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Interaktivní model "co když" a šablona pro automatický manažerský report v češtině.</p></div>
+                    </div></div>
+                </div>
+
+                <!-- Blok 8 -->
+                <div class="v1-block">
+                    <div class="v1-block-top">
+                        <div class="v1-block-head">
+                            <div class="v1-icon" style="background:#ecfdf5; border-color:#d1fae5;"><i data-lucide="rocket" class="w-6 h-6" style="color:#059669;"></i></div>
+                            <div><h4 class="v1-title">Blok 8: Automatizace</h4><span class="v1-subtitle" style="color:#059669;">Praktická ukázka</span></div>
+                        </div>
+                        <div class="v1-why">
+                            <div class="v1-why-label"><span class="v1-dot"></span> Proč to potřebujete</div>
+                            <p>Nechte roboty dělat práci robotů, vy se věnujte byznysu. Postavte si prvního digitálního kolegu, který nikdy neonemocní, nedělá chyby a pracuje 24/7 zadarmo.</p>
+                        </div>
+                        <button class="v1-toggle" onclick="toggleV1Block(this)"><span>Zobrazit obsah</span><i data-lucide="chevron-down" class="w-4 h-4 v1-chev"></i></button>
+                    </div>
+                    <div class="v1-detail"><div class="v1-detail-inner">
+                        <div class="v1-detail-label">Obsah bloku:</div>
+                        <ul class="v1-list">
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Úvod do no-code automatizace: Praktická ukázka v Make.com – jak propojit e-mail, AI a tabulky bez programování.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Stavba prvního robota: Společně postavíme funkční scénář (např. automatické třídění e-mailů), který si odnesete domů.</span></li>
+                            <li><i data-lucide="check-circle" class="w-4 h-4"></i><span>Kalkulace úspor: Reálná ukázka, kolik času a peněz ušetří konkrétní automatizace ve vaší firmě.</span></li>
+                        </ul>
+                        <div class="v1-output"><div class="v1-output-label">Výstup:</div><p>Reálně běžící automatizace (Make.com) + kalkulace úspor prokazující návratnost investice do kurzu.</p></div>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== CO SI ODNESETE ======== -->
+<section class="section outputs-section">
+    <div class="section-inner">
+        <div class="section-label"><span class="section-label-dot"></span> Co získáte</div>
+        <h2 class="section-title">Hmatatelné výstupy,<br>ne jen „vědomosti"</h2>
+        <p class="section-subtitle">Neodcházíte s prázdnýma rukama. Odnášíte si jistotu a balíček pro okamžitou akci.</p>
+
+        <div class="outputs-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="output-card">
+                <div class="output-icon" style="background: #f0e6ff;">
+                    <i data-lucide="database" class="w-6 h-6" style="color: #7c3aed;"></i>
+                </div>
+                <h3>Databanka 100+ promptů</h3>
+                <p>Knihovna příkazů a nástrojů s průběžnou aktualizací.</p>
+            </div>
+            <div class="output-card vip">
+                <span class="output-vip">VIP</span>
+                <div class="output-icon" style="background: rgba(184,134,11,0.1);">
+                    <i data-lucide="message-circle" class="w-6 h-6" style="color: var(--gold);"></i>
+                </div>
+                <h3>1h individuální konzultace</h3>
+                <p>Čas s expertem jen pro vás na vaše konkrétní téma.</p>
+            </div>
+            <div class="output-card">
+                <div class="output-icon" style="background: #e6f3f8;">
+                    <i data-lucide="presentation" class="w-6 h-6" style="color: #1a6b8a;"></i>
+                </div>
+                <h3>Prezentace pro tým</h3>
+                <p>Hotové podklady pro vaše kolegy nebo vedení.</p>
+            </div>
+            <div class="output-card">
+                <div class="output-icon" style="background: #e8f5ee;">
+                    <i data-lucide="users" class="w-6 h-6" style="color: var(--accent);"></i>
+                </div>
+                <h3>Komunita GrowPORT</h3>
+                <p>Kontakty na lidi, kteří řeší stejné výzvy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== TRACK RECORD ======== -->
+<section id="reference" class="section track-section">
+    <div class="section-inner">
+        <div class="section-label"><span class="section-label-dot"></span> Track Record</div>
+        <h2 class="section-title">Prověřeno praxí,<br>ne jen teorií</h2>
+        <p class="section-subtitle">Za mnou nestojí jen znalost AI, ale 15+ let reálných výsledků ve vedení týmů, projektů a transformací.</p>
+
+        <div class="track-grid">
+            <div>
+                <!-- Výsledky -->
+                <div class="certs-box" style="margin-bottom:24px;">
+                    <h3>Výsledky</h3>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Odškolil <strong>20+ nově zavedených produktů či procesů</strong> různým týmům</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Koučoval <strong>100+ členů týmů</strong> ke zlepšení spolupráce</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Spolupodílel se na <strong>agilní transformaci 70+ lidí</strong></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Transformoval tým na vysoce výkonný — <strong>40 % členů povýšeno</strong></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Zvýšil kvalitu péče o zákazníky a efektivitu prodeje v T-Mobile</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="check" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div>Zavedl platformu pro ověřování hypotéz se zákazníky — <strong>160+ projektů, 380 zákazníků</strong></div>
+                    </div>
+                </div>
+
+                <!-- Pozice v T-Mobile -->
+                <div class="certs-box">
+                    <h3>15 let v T-Mobile Czech Republic</h3>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#ffe6ee;"><i data-lucide="compass" class="w-4 h-4" style="color:#d6336c;"></i></div>
+                        <div><strong>Senior Agile Coach</strong><br><span style="font-size:12px; color:var(--ink-muted);">2022–2025 · Transformace tribů, koučování leaderů, OKR, facilitace</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#e8f0ff;"><i data-lucide="users" class="w-4 h-4" style="color:#3366cc;"></i></div>
+                        <div><strong>Head of Business Consultants</strong><br><span style="font-size:12px; color:var(--ink-muted);">2017–2022 · Vedení týmu konzultantů, projektová metodologie, digitalizace</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#fff3e0;"><i data-lucide="package" class="w-4 h-4" style="color:#e68a00;"></i></div>
+                        <div><strong>Product Manager</strong><br><span style="font-size:12px; color:var(--ink-muted);">2015–2017 · B2B ICT portfolio, Go-to-Market, business case, partneři</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#e6f3f8;"><i data-lucide="gantt-chart" class="w-4 h-4" style="color:#1a6b8a;"></i></div>
+                        <div><strong>Project Manager & Product Owner</strong><br><span style="font-size:12px; color:var(--ink-muted);">2012–2015 · Mezinárodní projekty, CAPEX úspory 10 %, agilní tým v B2B</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="settings" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div><strong>Proces Specialist</strong><br><span style="font-size:12px; color:var(--ink-muted);">2011–2012 · Customer satisfaction, CSS reprezentace v projektech</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="certs-box">
+                    <h3>Vzdělání & Certifikace</h3>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:var(--accent-light);"><i data-lucide="sparkles" class="w-4 h-4" style="color:var(--accent);"></i></div>
+                        <div><strong>MBA — Mastery in AI (2025/2026)</strong><br><span style="font-size:12px; color:var(--ink-muted);">Systematické vzdělání v umělé inteligenci</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#e8f0ff;"><i data-lucide="graduation-cap" class="w-4 h-4" style="color:#3366cc;"></i></div>
+                        <div><strong>Ing. — ČVUT Praha</strong><br><span style="font-size:12px; color:var(--ink-muted);">Management a ekonomika dopravy a telekomunikací</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#fff3e0;"><i data-lucide="globe" class="w-4 h-4" style="color:#e68a00;"></i></div>
+                        <div><strong>Erasmus — Tampere University (Finsko)</strong><br><span style="font-size:12px; color:var(--ink-muted);">Industrial Engineering</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#f5e6f0;"><i data-lucide="badge-check" class="w-4 h-4" style="color:#8b3a7a;"></i></div>
+                        <div><strong>Professional Scrum Master II (PSM II)</strong><br><span style="font-size:12px; color:var(--ink-muted);">+ PSM I, PAL I, Professional Kanban I</span></div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon" style="background:#e6f3f8;"><i data-lucide="mic" class="w-4 h-4" style="color:#1a6b8a;"></i></div>
+                        <div><strong>Lektor na ČVUT</strong><br><span style="font-size:12px; color:var(--ink-muted);">Založení a vedení předmětů (CAD, Informatika, 3D modelování)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== PRICING ======== -->
+<section class="section pricing-section">
+    <div class="section-inner" style="text-align:center;">
+        <div class="section-label" style="color:#5cb88a; justify-content:center;"><span class="section-label-dot" style="background:#5cb88a;"></span> Investice</div>
+        <h2 class="section-title" style="color:white;">Kolik to stojí?</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.5); margin:0 auto;">
+            Transparentní ceník. Žádné skryté poplatky.
+        </p>
+
+        <div class="pricing-card">
+            <div class="pricing-amount">9 900 Kč</div>
+            <div class="pricing-per">za osobu · kompletní 2denní AI Firemní Akcelerátor</div>
+            <div class="pricing-features">
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> 2 dny intenzivní praxe</div>
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> 8 tematických bloků</div>
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> 100+ promptů v databance</div>
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> 1h individuální konzultace</div>
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> Prezentace pro tým</div>
+                <div class="pricing-feature"><i data-lucide="check" class="w-4 h-4"></i> Vstup do komunity</div>
+            </div>
+            <a href="#kontakt" class="btn-primary" style="font-size:17px; padding:16px 40px;">
+                Rezervovat místo
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <p style="margin-top:20px; font-size:13px; color:rgba(255,255,255,0.35);">
+                Potřebujete školení na míru? Kontaktujte mě pro individuální nabídku.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ======== PRO KOHO ======== -->
+<section class="section" style="background:var(--white);">
+    <div class="section-inner">
+        <div style="text-align:center; max-width:700px; margin:0 auto;">
+            <div class="section-label" style="justify-content:center;"><span class="section-label-dot"></span> Pro koho</div>
+            <h2 class="section-title">Je to pro vás?</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; margin:36px auto 0;">
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;">
+                <div style="font-size:32px; margin-bottom:14px;">🏢</div>
+                <h3 style="font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:10px;">Majitelé firem & živnostníci</h3>
+                <p style="font-size:14px; color:var(--ink-soft); line-height:1.7;">Pro ty, kteří dělají 10 profesí najednou a potřebují „další pár rukou". Získáte čas na rozvoj byznysu místo operativy.</p>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;">
+                <div style="font-size:32px; margin-bottom:14px;">👔</div>
+                <h3 style="font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:10px;">Manažeři</h3>
+                <p style="font-size:14px; color:var(--ink-soft); line-height:1.7;">Pro ty, kteří chtějí, aby se jejich tým věnoval strategii, ne vyplňování tabulek. Zvýšíte efektivitu celého oddělení.</p>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;">
+                <div style="font-size:32px; margin-bottom:14px;">📈</div>
+                <h3 style="font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:10px;">Obchodníci a Marketéři</h3>
+                <p style="font-size:14px; color:var(--ink-soft); line-height:1.7;">Pro ty, kteří chtějí prodávat a tvořit, ne trávit hodiny administrativou. Automatizujete rutinu a získáte nové nápady.</p>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;">
+                <div style="font-size:32px; margin-bottom:14px;">🚀</div>
+                <h3 style="font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:10px;">Každý, kdo chce růst</h3>
+                <p style="font-size:14px; color:var(--ink-soft); line-height:1.7;">AI vás nenahradí. Vy nahradíte ty, kteří se s AI nenaučili. Získejte konkurenční výhodu na trhu práce.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== KONTAKT / CTA ======== -->
+<section id="kontakt" class="section cta-section">
+    <div class="section-inner">
+        <div class="cta-box">
+            <div class="section-label" style="justify-content:center;"><span class="section-label-dot"></span> Kontakt</div>
+            <h2 class="section-title">Připraveni posunout firmu<br>díky AI o úroveň výš?</h2>
+            <p class="section-subtitle" style="margin:0 auto; text-align:center;">
+                Ozvěte se mi. Ať už jde o AI Firemní Akcelerátor, školení na míru, nebo jen chcete prokonzultovat, jestli AI dává pro vaši firmu smysl — rád se potkáme na 15minutovém hovoru zdarma.
+            </p>
+            <div class="cta-channels">
+                <a href="mailto:petr.barton.cz@gmail.com" class="cta-channel">
+                    <i data-lucide="mail" class="w-5 h-5" style="color:var(--accent);"></i>
+                    petr.barton.cz@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/petrbartoncz/" target="_blank" class="cta-channel">
+                    <i data-lucide="linkedin" class="w-5 h-5" style="color:#0077b5;"></i>
+                    LinkedIn
+                </a>
+                <a href="tel:+420603424633" class="cta-channel">
+                    <i data-lucide="phone" class="w-5 h-5" style="color:var(--accent);"></i>
+                    +420 603 424 633
+                </a>
+            </div>
+            <p style="margin-top:28px; font-size:13px; color:var(--ink-muted);">
+                Odpovídám obvykle do 24 hodin. Nezávazná konzultace zdarma.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div class="nav-logo-icon" style="width:28px; height:28px; font-size:12px; border-radius:8px;">PB</div>
+            <span style="color:rgba(255,255,255,0.6); font-size:14px; font-family:'DM Serif Display',serif;">Petr Bartoň</span>
+        </div>
+        <div>&copy; 2025 Petr Bartoň — AI Trenér & Facilitátor</div>
+    </div>
+</footer>
+
+<script>
+    // Wait for lucide to load
+    function initPage() {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        } else {
+            setTimeout(initPage, 100);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', initPage);
+
+    function toggleBlock(card) {
+        const content = card.querySelector('.block-content');
+        const chevron = card.querySelector('.block-chevron');
+        if (!content || !chevron) return;
+        content.classList.toggle('open');
+        chevron.classList.toggle('open');
+    }
+
+    function toggleV1Block(btn) {
+        const block = btn.closest('.v1-block');
+        const detail = block.querySelector('.v1-detail');
+        const chev = btn.querySelector('.v1-chev');
+        const label = btn.querySelector('span');
+        detail.classList.toggle('open');
+        chev.classList.toggle('open');
+        label.textContent = detail.classList.contains('open') ? 'Skrýt obsah' : 'Zobrazit obsah';
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Close mobile menu
+                document.getElementById('navLinks').classList.remove('open');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
